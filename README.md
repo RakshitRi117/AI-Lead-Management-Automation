@@ -1,135 +1,119 @@
-# AI Lead Management & Qualification System
+<p align="center">
+  <a href="https://rakshitri117.github.io/AI-Lead-Management-Automation/"><img width="100%" src="assets/lead-management.svg" alt="AI Lead Management. From enquiry to first draft. See who to follow up with first and review the reply before it goes out."></a>
+</p>
 
-**An n8n-based workflow that turns incoming business enquiries into structured, prioritized leads and review-ready follow-ups.**
+<p align="center">
+  <a href="https://rakshitri117.github.io/AI-Lead-Management-Automation/#demo"><strong>Try the interactive demo ↗</strong></a>
+  &nbsp; · &nbsp; <a href="https://www.loom.com/share/de6646f275024ca8a25dff9e8751b17d">Watch the 3-minute walkthrough</a>
+  &nbsp; · &nbsp; <a href="#inside-the-workflow">See the workflow</a>
+  &nbsp; · &nbsp; <a href="#work-with-me">Get in touch</a>
+</p>
 
-**Stack:** n8n · JavaScript · Google Sheets · Gmail · Google Gemini · Google OAuth 2.0
+# AI Lead Management & Qualification
 
-[Watch the working demo](https://www.loom.com/share/de6646f275024ca8a25dff9e8751b17d)
+A new enquiry lands while your team is on a call. By the time someone opens the inbox, the request has a priority, a suggested next step and a personalised reply waiting in Gmail.
 
-> **Status:** Working local prototype, tested with sample leads. This project is not presented as a production deployment or a system with measured client outcomes.
+I built this **n8n workflow** to handle the work between a form submission and a first reply. It records each lead in Google Sheets and alerts the team when a high-priority enquiry arrives. **Your team decides what gets sent to the customer.**
 
-## The problem
+<a href="https://rakshitri117.github.io/AI-Lead-Management-Automation/#demo"><img width="100%" src="assets/enquiry-path.svg" alt="The form captures the brief. Qualification sets priority. Google Sheets records 14 fields. The team reviews the Gmail draft."></a>
 
-An enquiry form is only the beginning of a sales workflow. After someone submits it, a team still needs to review the request, assess priority, record the details, prepare a relevant reply, and ensure high-value opportunities are noticed.
+The [recorded walkthrough](https://www.loom.com/share/de6646f275024ca8a25dff9e8751b17d) shows the working local prototype with sample leads. The [interactive demo](https://rakshitri117.github.io/AI-Lead-Management-Automation/#demo) uses fictional enquiries and prewritten replies. You can explore it without signing in, calling an AI service or sending email.
 
-When these steps are handled separately, they create repetitive administrative work and increase the chance of inconsistent follow-up.
+## Follow one enquiry
 
-## What I built
+> “We launch our spring range in three weeks. Can your team plan and manage our search ads?”
 
-I designed and implemented an event-driven lead-processing workflow that combines **deterministic qualification**, **LLM-assisted analysis**, and **human-reviewed communication**.
+In the demo, Maya at Fieldnote Studio has a monthly budget above $5,000. Her example starts with a preset score of **92/100**.
 
-The system accepts a structured enquiry, assigns a priority, asks Gemini to produce an actionable summary, records the result in Google Sheets, and creates a personalized Gmail draft. High-priority enquiries also trigger an internal alert. A separate monitoring workflow reports execution errors.
+| What the team sees | What happens next |
+| --- | --- |
+| **Hot lead** | An internal email draws attention to the enquiry. |
+| **Launch in three weeks** | The summary flags the deadline and the need for campaign management. |
+| **Suggested next step** | Arrange a planning call to confirm the launch date, sales target and ad budget. |
+| **Gmail draft** | A team member checks the proposed reply, edits it and decides when to send it. |
 
-### System architecture
+The draft invites Maya to a short planning call.
+
+> Hi Maya,
+>
+> With three weeks until launch, I’d start with the products you want to feature and the searches your customers make. Could we spend 20 minutes this week reviewing the range and your sales target?
+
+[Compare Maya’s enquiry with a website proposal and a local SEO request →](https://rakshitri117.github.io/AI-Lead-Management-Automation/#demo)
+
+## Inside the workflow
+
+![The main n8n workflow connects form intake, lead qualification, Gemini analysis and Google Sheets to separate draft and priority alert branches.](assets/workflow-overview.webp)
+
+**JavaScript sets the priority.** It applies configurable rules to the monthly budget. A score tells the team which enquiries to review first. It does not estimate the likelihood of a sale.
+
+| Priority | Score | Internal alert | Customer follow-up |
+| --- | ---: | --- | --- |
+| Hot | 80–100 | Yes | Gmail draft for review |
+| Warm | 40–79 | No | Gmail draft for review |
+| Cold | 0–39 | No | Gmail draft for review |
+
+**Gemini helps with the wording.** It summarises the request, identifies intent, recommends a next step and writes a proposed response. The workflow checks the result before combining it with the original enquiry.
+
+**Google Sheets keeps the context together.** Each row holds the original request, its priority and the follow-up material. The dashboard groups enquiries by priority, service and budget.
+
+<details>
+<summary><strong>View the 14-field lead register</strong></summary>
+
+![Google Sheets sample register with contact information, service, budget, score, priority and suggested response.](assets/lead-records.png)
+
+| Group | Fields |
+| --- | --- |
+| Submission | Timestamp, full name, email, company name, website |
+| Brief | Service required, monthly budget, project requirements |
+| Qualification | Lead score, lead status |
+| AI assistance | Summary, intent, recommended action, personalised response |
+
+</details>
+
+<details>
+<summary><strong>View the sales dashboard</strong></summary>
+
+![Google Sheets dashboard showing priority, service and monthly budget for three test submissions.](assets/sales-dashboard.webp)
+
+These three sample submissions illustrate the dashboard. Stated budgets reflect what prospects entered. The chart does not measure booked revenue or conversion rates.
+
+</details>
+
+<details>
+<summary><strong>Explore the architecture and failure handling</strong></summary>
 
 ```mermaid
 flowchart TD
-    A[Business enquiry form] --> B[Normalize and score lead<br/>JavaScript]
-    B --> C[Gemini: summarize and assess intent]
-    C --> D[Validate AI output<br/>fallback if needed]
-    D --> E[Append structured record<br/>Google Sheets]
-    E --> F[Create personalized Gmail draft]
-    E --> G{Hot lead?}
-    G -->|Yes| H[Send internal priority alert]
-    G -->|No| I[No priority alert]
-    J[Workflow execution error] --> K[Separate error monitor] --> L[Send error notification]
+    A["Business enquiry form"] --> B["JavaScript normalises and scores the enquiry"]
+    B --> C["Gemini summarises the request and suggests a reply"]
+    C --> D["Validate the response and apply a fallback if needed"]
+    D --> E["Append a 14-field row in Google Sheets"]
+    E --> F["Create a Gmail draft for human review"]
+    E --> G{"Hot lead?"}
+    G -->|Yes| H["Email the team"]
+    G -->|No| I["Skip the internal alert"]
+    J["Workflow execution error"] --> K["Separate n8n error monitor"]
+    K --> L["Send a failure notification"]
 ```
 
-### Workflow overview
+The local n8n instance connects to Google Sheets and Gmail through Google OAuth 2.0. Gemini uses an API credential and returns four structured fields, `summary`, `intent`, `recommended_action` and `personalized_response`.
 
-![n8n workflow showing enquiry intake, JavaScript lead scoring, Gemini AI analysis, Google Sheets storage, Gmail draft creation, and hot-lead notifications](assets/workflow-overview.webp)
+The Gemini step can retry. A fallback keeps the original enquiry available for review when the AI response is missing or malformed. A separate n8n workflow reports execution errors. It runs independently of the main workflow shown above.
 
-*Figure 1 — Main n8n workflow. The error-monitoring workflow is configured separately and is not shown in this screenshot.*
+This repository contains the [browser demo](docs/index.html), [screenshots and diagrams](assets/) and implementation notes. The n8n export is excluded. A shareable export would need credentials, private addresses, personal data and environment-specific webhook URLs removed.
 
-## Key engineering decisions
+</details>
 
-| Design choice | Reason |
-| --- | --- |
-| **Rule-based priority scoring** | Makes qualification deterministic, explainable, and easy to adjust for a business. |
-| **Gemini for language understanding** | Produces concise summaries, intent assessments, suggested next actions, and draft responses. |
-| **Structured output validation and fallback** | Keeps the lead record usable when an AI response is malformed or unavailable. |
-| **Gmail drafts instead of automatic customer replies** | Preserves human approval before customer-facing communication. |
-| **Separate error monitoring** | Makes failed executions visible rather than silently ignoring them. |
-| **Google Sheets as the initial system of record** | Provides a simple, inspectable way to review leads and build a lightweight dashboard. |
+## What I tested
 
-## Features
+I ran Hot, Warm and Cold sample enquiries through the local prototype, checked the resulting lead records and email actions, and tested the fallback for unusable AI output.
 
-**1. Enquiry intake** — Captures name, email, company, website, requested service, monthly budget, and project requirements from a business enquiry form.
+For a live rollout, I’d agree on scoring rules and acceptance tests with the team, then configure persistent hosting, backups, recovery, scoped access, webhook protection and data retention. I’d also test duplicate submissions, retries, service quotas and email delivery. Production uptime, latency under load, delivery rates and business outcomes remain unmeasured.
 
-**2. Lead qualification** — Uses a configurable budget-based scoring heuristic and three priority groups:
+## Work with me
 
-| Priority | Score rule |
-| --- | --- |
-| Hot | 80–100 |
-| Warm | 40–79 |
-| Cold | Below 40 |
+Where do new enquiries arrive, and who follows up? Tell me which parts your team handles manually and what makes an enquiry urgent. We can use that to design a workflow around your sales process.
 
-These thresholds are **business rules, not a trained prediction model**. They can be adapted to a client's sales process.
+**[Email Rakshit Chaudhary](mailto:rakshit.chaudhary2506@gmail.com?subject=Lead%20management%20automation%20enquiry)** &nbsp; · &nbsp; [GitHub profile](https://github.com/RakshitRi117) &nbsp; · &nbsp; [Explore the demo](https://rakshitri117.github.io/AI-Lead-Management-Automation/)
 
-**3. AI-assisted enrichment** — Gemini generates four structured fields: `summary`, `intent`, `recommended_action`, and `personalized_response`.
-
-**4. Lead register** — Appends a 14-column record to Google Sheets, combining the original enquiry, qualification results, and AI-generated analysis.
-
-**5. Human-in-the-loop follow-up** — Creates a personalized Gmail draft for review. The workflow does **not** automatically send the AI-written response to the prospect.
-
-**6. Priority escalation** — Sends an internal email alert for Hot leads.
-
-**7. Dashboard and monitoring** — A Google Sheets dashboard shows lead distribution and service/budget patterns. A separate n8n error-trigger workflow sends failure notifications.
-
-### Example lead records
-
-![Google Sheets lead register showing demo enquiries, lead scores, qualification status, AI summaries, intent, and draft responses](assets/lead-records.png)
-
-*Figure 2 — Structured lead register with 14 fields. Entries shown are illustrative test data, not actual customer records.*
-
-### Sales dashboard
-
-![Google Sheets dashboard showing three demonstration leads, lead-priority distribution, service categories, and budget bands](assets/sales-dashboard.webp)
-
-*Figure 3 — Dashboard calculated from sample submissions. The displayed counts and scores are test results, not client KPIs or demonstrated revenue impact.*
-
-## Reliability and testing
-
-The prototype was exercised with **Hot, Warm, and Cold** sample enquiries. I verified the resulting lead records and relevant email actions, and tested the fallback path used when AI processing cannot provide a usable response.
-
-The Gemini step is configured with retry behavior; the workflow also has a fallback path so an AI failure does not automatically discard the entire enquiry.
-
-**Not yet measured:** production uptime, end-to-end latency under load, delivery rates, and customer conversion impact. No business ROI is claimed from the sample-data dashboard.
-
-## Demo and implementation notes
-
-- **Demo:** [3-minute workflow walkthrough](https://www.loom.com/share/de6646f275024ca8a25dff9e8751b17d)
-- **Execution environment:** Local n8n instance.
-- **Integrations:** Google Sheets and Gmail through Google OAuth; Gemini through an API credential.
-- **Persistence:** Google Sheets stores lead records; Gmail stores reviewable drafts.
-
-The repository documentation describes the implementation. A **sanitized workflow export** should be added only after removing credentials, private email addresses, sample personal data, and environment-specific webhook URLs.
-
-## Repository structure
-
-```text
-.
-├── README.md
-└── assets/
-    ├── workflow-overview.webp
-    ├── lead-records.png
-    └── sales-dashboard.webp
-```
-
-The screenshots document the prototype interface and use demonstration data. They do not represent a production deployment.
-
-## Production considerations
-
-Before using this system for a real business, the deployment would need:
-
-- Persistent hosting and an appropriate n8n backup/recovery strategy.
-- Protected credentials, scoped OAuth permissions, and secure webhook access.
-- Data-retention and access-control rules appropriate to the information collected.
-- Validation of service/API quotas, email deliverability, duplicate submissions, and retry behavior.
-- Client-specific qualification criteria and acceptance tests.
-
-## Scope and lessons learned
-
-This project demonstrates how to combine workflow orchestration, API integrations, structured AI output, and human oversight into a coherent business process. The most important design principle was **keeping automation useful even when the AI component fails**—while ensuring customer-facing messages remain reviewable.
-
-**Built by Rakshit Chaudhary** · Computer Science undergraduate · Python, JavaScript, AI systems, and workflow automation
+Computer Science undergraduate working with Python, JavaScript, AI systems and workflow automation.
