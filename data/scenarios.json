@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Olivia Bennett",
+    "company": "Private buyer",
+    "email": "olivia.bennett@example.com",
+    "service": "Property consultation",
+    "budget": 680000,
+    "timeline": "Within 3 days",
+    "urgency": "Urgent",
+    "source": "Website",
+    "message": "I’m looking for a two-bedroom apartment near the waterfront. Could we schedule a property consultation in the next few days?"
+  },
+  {
+    "name": "Marcus Chen",
+    "company": "Linden & Co.",
+    "email": "marcus.chen@example.com",
+    "service": "Paid advertising",
+    "budget": 8500,
+    "timeline": "Within 2 weeks",
+    "urgency": "Urgent",
+    "source": "LinkedIn",
+    "message": "We’re launching a new collection in two weeks. Can you run paid search and social ads to bring in qualified leads?"
+  },
+  {
+    "name": "Nina Patel",
+    "company": "Willow Studio",
+    "email": "nina.patel@example.com",
+    "service": "General information",
+    "budget": null,
+    "timeline": "Undecided",
+    "urgency": "Exploring",
+    "source": "Email",
+    "message": "I’m just exploring options for my studio. Could you share some information on your services and how pricing works?"
+  },
+  {
+    "name": "Elena Park",
+    "company": "Orbit Studio",
+    "email": "elena.park@example.com",
+    "service": "Appointment",
+    "budget": 900,
+    "timeline": "Within 2 weeks",
+    "urgency": "Standard",
+    "source": "Referral",
+    "message": "Could I book a first consultation next week? I’m available on Wednesday afternoon."
+  }
+]

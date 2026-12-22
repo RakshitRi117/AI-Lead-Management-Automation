@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 394" role="img" aria-labelledby="title desc">
+<title id="title">LeadOS AI</title>
+<desc id="desc">A fictional marketing lead reaches 96 out of 100. The reviewer sees why and decides what to send.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" x2="1" y1="0" y2="0.3"><stop stop-color="#fbfbff"/><stop offset=".54" stop-color="#f3f1ff"/><stop offset="1" stop-color="#e4e8ff"/></linearGradient>
+  <linearGradient id="violet" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#9673ff"/><stop offset="1" stop-color="#5441db"/></linearGradient>
+  <clipPath id="frame"><rect width="1200" height="394" rx="28"/></clipPath>
+  <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#1c1b38}.dim{fill:#5a5d76}.brand{font-weight:700}.purple{fill:#6545dc}</style>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="1200" height="394" fill="url(#bg)"/>
+<g stroke="#8a79f3" stroke-width="1.1" fill="none" opacity=".21">
+<path d="M343 460 C650 428 645 29 844 158 S1150 82 1260 35"/>
+<path d="M343 464 C650 419 645 34 844 164 S1150 88 1260 39"/>
+<path d="M343 468 C650 410 645 39 844 170 S1150 94 1260 43"/>
+<path d="M343 472 C650 401 645 44 844 176 S1150 100 1260 47"/>
+<path d="M343 476 C650 392 645 49 844 182 S1150 106 1260 51"/>
+<path d="M343 480 C650 383 645 54 844 188 S1150 112 1260 55"/>
+<path d="M343 484 C650 374 645 59 844 194 S1150 118 1260 59"/>
+<path d="M343 488 C650 365 645 64 844 200 S1150 124 1260 63"/>
+<path d="M343 492 C650 356 645 69 844 206 S1150 130 1260 67"/>
+<path d="M343 496 C650 347 645 74 844 212 S1150 136 1260 71"/>
+<path d="M343 500 C650 338 645 79 844 218 S1150 142 1260 75"/>
+<path d="M343 504 C650 329 645 84 844 224 S1150 148 1260 79"/>
+<path d="M343 508 C650 320 645 89 844 230 S1150 154 1260 83"/>
+<path d="M343 512 C650 311 645 94 844 236 S1150 160 1260 87"/>
+<path d="M343 516 C650 302 645 99 844 242 S1150 166 1260 91"/>
+<path d="M343 520 C650 293 645 104 844 248 S1150 172 1260 95"/>
+<path d="M343 524 C650 284 645 109 844 254 S1150 178 1260 99"/>
+<path d="M343 528 C650 275 645 114 844 260 S1150 184 1260 103"/>
+<path d="M343 532 C650 266 645 119 844 266 S1150 190 1260 107"/>
+<path d="M343 536 C650 257 645 124 844 272 S1150 196 1260 111"/>
+<path d="M343 540 C650 248 645 129 844 278 S1150 202 1260 115"/>
+<path d="M343 544 C650 239 645 134 844 284 S1150 208 1260 119"/>
+<path d="M343 548 C650 230 645 139 844 290 S1150 214 1260 123"/>
+<path d="M343 552 C650 221 645 144 844 296 S1150 220 1260 127"/>
+<path d="M343 556 C650 212 645 149 844 302 S1150 226 1260 131"/>
+<path d="M343 560 C650 203 645 154 844 308 S1150 232 1260 135"/>
+<path d="M343 564 C650 194 645 159 844 314 S1150 238 1260 139"/>
+<path d="M343 568 C650 185 645 164 844 320 S1150 244 1260 143"/>
+<path d="M343 572 C650 176 645 169 844 326 S1150 250 1260 147"/>
+</g>
+<g transform="translate(68 56)">
+<path d="M0 25L21 14L42 25L21 37Z" fill="#5840cc"/>
+<path d="M0 17L21 6L42 17L21 29Z" fill="#ab9dff" stroke="#fff" stroke-width="1.6"/>
+<path d="M0 9L21 -2L42 9L21 21Z" fill="url(#violet)" stroke="#fff" stroke-width="1.6"/>
+<text x="55" y="29" class="brand" font-size="32" letter-spacing="-1.6">LeadOS <tspan class="purple">AI</tspan></text>
+</g>
+<text x="65" y="184" class="brand" font-size="65" letter-spacing="-3.3">Every inquiry.</text>
+<text x="65" y="256" class="brand purple" font-size="65" letter-spacing="-3.3">A clear next step.</text>
+<text x="68" y="321" class="dim" font-size="22">Qualify the lead. Review the draft. Plan the follow-up.</text>
+<rect x="687" y="61" width="448" height="294" rx="24" fill="#5346be" opacity=".07"/>
+<rect x="687" y="48" width="448" height="294" rx="24" fill="#fff" stroke="#e4e1fe" stroke-width="1.5"/>
+<text x="719" y="92" class="brand" font-size="23">Paid advertising</text>
+<rect x="1021" y="67" width="79" height="34" rx="17" fill="#fff0eb"/>
+<circle cx="1040" cy="84" r="4.5" fill="#c74731"/><text x="1052" y="90" style="fill:#a63b29" class="brand" font-size="17">Hot</text>
+<text x="719" y="125" class="dim" font-size="18">Sample inquiry  ·  Linden &amp; Co.</text>
+<path d="M719 149H1102" stroke="#e9e7f7" stroke-width="1.5"/>
+<text x="718" y="223" class="brand purple" font-size="64" letter-spacing="-3">96</text>
+<text x="797" y="221" class="dim" font-size="22">/ 100</text>
+<text x="902" y="189" class="brand" font-size="19">$8,500 / month</text>
+<text x="902" y="219" class="dim" font-size="18">Launch in 2 weeks</text>
+<rect x="719" y="252" width="384" height="10" rx="5" fill="#f0edfd"/><rect x="719" y="252" width="368.64" height="10" rx="5" fill="url(#violet)"/>
+<rect x="722" y="288" width="23" height="17" rx="4" stroke="#6545dc" stroke-width="2" fill="none"/><path d="M723 291L733.5 298L744 291" stroke="#6545dc" stroke-width="2" fill="none"/>
+<text x="758" y="303" font-size="18" class="brand">Reply ready for review</text>
+</g>
+</svg>
