@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+*.log
+*.zip
+.n8n/
+.openai/
+.DS_Store
+Thumbs.db
+coverage/

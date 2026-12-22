@@ -1,0 +1,12 @@
+{
+  "name": "Elena Park",
+  "company": "Orbit Studio",
+  "email": "elena.park@example.com",
+  "service": "Appointment",
+  "budget": 900,
+  "timeline": "Within 2 weeks",
+  "urgency": "Standard",
+  "source": "Referral",
+  "message": "Could I book a first consultation next week? I’m available on Wednesday afternoon.",
+  "requestId": "example-4"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Olivia Bennett",
+  "company": "Private buyer",
+  "email": "olivia.bennett@example.com",
+  "service": "Property consultation",
+  "budget": 680000,
+  "timeline": "Within 3 days",
+  "urgency": "Urgent",
+  "source": "Website",
+  "message": "I’m looking for a two-bedroom apartment near the waterfront. Could we schedule a property consultation in the next few days?",
+  "requestId": "example-1"
+}

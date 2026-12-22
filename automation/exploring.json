@@ -1,0 +1,12 @@
+{
+  "name": "Nina Patel",
+  "company": "Willow Studio",
+  "email": "nina.patel@example.com",
+  "service": "General information",
+  "budget": null,
+  "timeline": "Undecided",
+  "urgency": "Exploring",
+  "source": "Email",
+  "message": "I’m just exploring options for my studio. Could you share some information on your services and how pricing works?",
+  "requestId": "example-3"
+}
